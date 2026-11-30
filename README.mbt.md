@@ -123,7 +123,7 @@ pinyin/                             # 根包 — 文档入口（不导入任何�
 │   ├── gen_pinyin_dict.py          # 拼音字典生成
 │   ├── gen_common_chars.py         # 常用字序生成
 │   ├── gen_large_phrases.py        # 大词库生成
-│   ├── check_docs.mjs              # 文档一致性门禁（76 项）
+│   ├── check_docs.mjs              # 文档一致性门禁（81 项）
 │   ├── check_pages.mjs             # 展示页门禁（104 项）
 │   ├── check_polyphones.mjs        # 多音字覆盖门禁
 │   ├── check_coverage.mjs          # 覆盖率门禁（总 ≥92% / 每包 ≥85%）

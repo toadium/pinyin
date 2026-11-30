@@ -7,11 +7,11 @@
 - 仓库：https://github.com/toadium/pinyin
 - 在线演示：https://toadium.github.io/pinyin/（浏览器内计算，无后端）
 - Gitlink：提交前填写（与 GitHub 同步）
-- 版本：v0.8.0；mooncakes 已发布 v0.8.0（2026-11-24，registry build_status: success）
+- 版本：v0.8.1；mooncakes 已发布 v0.8.1（2026-11-30 05:16 UTC，registry build_status: success）
 - 许可证：MIT；字典数据参考 pinyin4cj（MIT，Copyright (c) 2017 sbiger，三个公开镜像均经 GitHub API 核验为 MIT），
   大词库（47,110 条）来自 pypinyin（MIT，Copyright (c) 2016 mozillazg, 闲耘）← phrase-pinyin-data
   （MIT，Copyright (c) 2017 mozillazg）；完整来源链与上游版权声明见 `NOTICE`
-- 当前提交：`74eef5b`（2026-11-23）
+- 当前提交：`9b8a613`（2026-11-30）
 
 **项目简介**
 
@@ -40,7 +40,7 @@ pinyin-toolkit 强在 UniHan 数据、可审计 token/搜索键、批量转换�
   通用拼音）与转换/输入法/双拼/消歧/分词/规范化
 - 文档：14 份包级 README；页面模块卡/API 表/演示标签直达对应包文档
 - 质量：**328 测试/后端 × 4 = 1312**、覆盖率 **94.2%**（1335/1417）、变异 **14/14**、
-  `check_pages` **104 项**、`check_docs` **76 项**，CI 四后端严格门禁
+  `check_pages` **104 项**、`check_docs` **81 项**，CI 四后端严格门禁
 - 多音字覆盖：**3,050** 字 / **6,669** 读音全部收录；常用字 **617** 个多音字词组覆盖 **100%**
   （`check_polyphones.mjs` 门禁；全量词组覆盖 31.15%，生僻字回退字级 + bigram）
 
@@ -72,7 +72,7 @@ moon check --target all --warn-list +73 --deny-warn
 moon test  --target all --warn-list +73 --deny-warn   # 328 × 4 = 1312
 node scripts/check_coverage.mjs                        # 94.2%（1335/1417）
 node scripts/mutation_test.mjs                         # 14/14 KILLED
-node scripts/check_docs.mjs                            # 76 项
+node scripts/check_docs.mjs                            # 81 项
 node scripts/check_polyphones.mjs                      # 多音字覆盖门禁
 node scripts/check_pages.mjs                           # 104 项
 ```
