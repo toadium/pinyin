@@ -11,7 +11,7 @@
 - 许可证：MIT；字典数据参考 pinyin4cj（MIT，Copyright (c) 2017 sbiger，三个公开镜像均经 GitHub API 核验为 MIT），
   大词库（47,110 条）来自 pypinyin（MIT，Copyright (c) 2016 mozillazg, 闲耘）← phrase-pinyin-data
   （MIT，Copyright (c) 2017 mozillazg）；完整来源链与上游版权声明见 `NOTICE`
-- 当前提交：`9b8a613`（2026-11-30）
+- 当前提交：`a0151cf`（2026-11-30，main，v0.8.1）
 
 **项目简介**
 
