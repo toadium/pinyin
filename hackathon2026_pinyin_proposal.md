@@ -8,7 +8,9 @@
 - 在线演示：https://toadium.github.io/pinyin/（浏览器内计算，无后端）
 - Gitlink：提交前填写（与 GitHub 同步）
 - 版本：v0.8.0；mooncakes 已发布 v0.8.0（2026-11-24，registry build_status: success）
-- 许可证：MIT；字典数据参考 pinyin4cj（MIT，三个公开镜像均经 GitHub API 核验为 MIT），大词库来自 pypinyin（MIT）
+- 许可证：MIT；字典数据参考 pinyin4cj（MIT，Copyright (c) 2017 sbiger，三个公开镜像均经 GitHub API 核验为 MIT），
+  大词库（47,110 条）来自 pypinyin（MIT，Copyright (c) 2016 mozillazg, 闲耘）← phrase-pinyin-data
+  （MIT，Copyright (c) 2017 mozillazg）；完整来源链与上游版权声明见 `NOTICE`
 - 当前提交：`74eef5b`（2026-11-23）
 
 **项目简介**

@@ -736,9 +736,21 @@ python scripts/gen_pinyin_dict.py
 | 自研引擎 | reverse / segment / fuzzy / disambiguate / search / tone / normalize / lm / input + core 声母韵母（共 10 包自研引擎） |
 | 适配改造 | camelCase→snake_case、异常改用 raise、字典内嵌为字面量、14 包扁平布局 |
 
+### pypinyin 大词库来源链（47,110 条）
+
+`data/large_phrase_raw_01..06.mbt`（47,110 条词组拼音）转写自 pypinyin 运行时词库
+`pypinyin/phrases_dict.json`（SHA256 `a45ff140…`），完整来源链与上游版权声明见
+[NOTICE](./NOTICE)：
+
+| 上游 | 许可证 | 版权声明 | 作用 |
+|---|---|---|---|
+| [mozillazg/python-pinyin](https://github.com/mozillazg/python-pinyin)（pypinyin） | MIT | Copyright (c) 2016 mozillazg, 闲耘 | `phrases_dict.json` |
+| [mozillazg/phrase-pinyin-data](https://github.com/mozillazg/phrase-pinyin-data) | MIT | Copyright (c) 2017 mozillazg | 词组拼音原始数据（git submodule） |
+
 ## 开源协议
 
-本项目基于 [MIT License](./LICENSE)，请自由的享受和参与开源。
+本项目基于 [MIT License](./LICENSE)。本仓库分发 pypinyin 词库（47,110 条）等上游
+衍生数据，其来源链与上游版权声明见 [NOTICE](./NOTICE)。
 
 ## 参与贡献
 

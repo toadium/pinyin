@@ -43,6 +43,10 @@ let rank = @data.common_char_rank("的")
 
 - 来源：[`mozillazg/python-pinyin`](https://github.com/mozillazg/python-pinyin) 的 `pypinyin/phrases_dict.json`，
   SHA256 `a45ff140a6b631ca9c82127b280a2f414e0aba6bb2824a0e9d1e77fff359c665`。
+- 许可与版权：上游 pypinyin（MIT，Copyright (c) 2016 mozillazg, 闲耘）与
+  [`mozillazg/phrase-pinyin-data`](https://github.com/mozillazg/phrase-pinyin-data)
+  （MIT，Copyright (c) 2017 mozillazg）的版权声明见仓库根 [NOTICE](../NOTICE)；
+  完整来源链（含更上游原始数据）一并记录。
 - 生成：`python scripts/gen_large_phrases.py --src <phrases_dict.json>`；只保留全汉字、2–9 字、
   读音数等于字数的词组，每字取首读音。
 - 「一 / 不」还原原调（`yí/yì → yī`，`bú → bù`），变调交由 `tone` 包。

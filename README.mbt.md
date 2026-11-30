@@ -365,6 +365,11 @@ test "readme_lm_interpolation" {
 python scripts/gen_pinyin_dict.py
 ```
 
+47,110 条 pypinyin 大词库（`data/large_phrase_raw_01..06.mbt`）转写自 pypinyin 的
+`phrases_dict.json`（SHA256 `a45ff140…`），来源链与上游版权声明见 [NOTICE](./NOTICE)
+（pypinyin MIT · Copyright (c) 2016 mozillazg, 闲耘；phrase-pinyin-data MIT ·
+Copyright (c) 2017 mozillazg）。
+
 ## 约束与限制
 
 在下述版本验证通过：
@@ -377,4 +382,5 @@ python scripts/gen_pinyin_dict.py
 
 ## 开源协议
 
-本项目基于 [MIT License](./LICENSE)，请自由的享受和参与开源。
+本项目基于 [MIT License](./LICENSE)。本包分发 pypinyin 词库（47,110 条）等上游
+衍生数据，其来源链与上游版权声明见 [NOTICE](./NOTICE)。

@@ -1,0 +1,82 @@
+# NOTICE — 字典数据来源链与上游版权声明
+
+本文件记录 `walkzzz/pinyin` 随包分发的各字典字面量的**来源链**与**上游版权声明**，
+以满足 MIT 协议「在 Software 的所有副本或实质性部分中包含上述版权声明与许可声明」
+的要求。许可证全文见 [LICENSE](./LICENSE)。
+
+> 背景：本项目初审曾被指出「实际分发的 pypinyin 词库来源链所要求的上游版权声明缺失」。
+> 本文件与 `LICENSE` 的补充即对该问题的完整回应（2026-11-30）。
+
+## 一、分发物与来源链总览
+
+| 数据（`data/`） | 条目 | 来源链 | 上游许可证 |
+|---|---|---|---|
+| `chinese_dict.mbt` | 2,533 | pinyin4cj `chinese.dict.cj` | MIT（sbiger） |
+| `pinyin_dict.mbt` | 20,903 | pinyin4cj `resource/pinyin.dict.txt` | MIT（sbiger） |
+| `mutil_pinyin_dict.mbt` | 843 | pinyin4cj `mutil_pinyin.dict.cj` | MIT（sbiger） |
+| `tongyong_pinyin_dict.mbt` | 82 | pinyin4cj `tongyong_pinyin_dict.cj` | MIT（sbiger） |
+| `common_phrases.mbt` | 151 | 本项目校准 | 本仓库（walkzzz） |
+| `common_chars.mbt` | 3,755 | 本项目生成（GB2312 一级 + 高频字序） | 本仓库（walkzzz） |
+| `large_phrase_raw_01..06.mbt` | **47,110** | **pypinyin ← phrase-pinyin-data** | **MIT（mozillazg）×2** |
+
+`large_phrase_raw_01..06.mbt`（pypinyin 大词库）是本次初审关注的对象，其完整来源链见下。
+
+## 二、pypinyin 大词库来源链（47,110 条）
+
+```
+data/large_phrase_raw_01..06.mbt        ← 本项目分发（47,110 条字符串分片）
+  ↑  scripts/gen_large_phrases.py 转写（只保留全汉字、2–9 字、读音数=字数，每字取首读音；「一/不」还原原调）
+mozillazg/python-pinyin  (pypinyin)     MIT  Copyright (c) 2016 mozillazg, 闲耘 <hotoo.cn@gmail.com>
+  │  文件：pypinyin/phrases_dict.json
+  │  SHA256：a45ff140a6b631ca9c82127b280a2f414e0aba6bb2824a0e9d1e77fff359c665
+  │  URL：   https://github.com/mozillazg/python-pinyin
+  ↑  (git submodule)
+mozillazg/phrase-pinyin-data            MIT  Copyright (c) 2017 mozillazg
+  │  产出 large_pinyin.txt（词组拼音原始数据）
+  │  URL：   https://github.com/mozillazg/phrase-pinyin-data
+  ↑  (原始数据合并)
+  汉典网 zdic.net（汉语/成语词典拼音）· CC-CEDICT（cc-cedict.org）· hotoo/pinyin 初始数据
+```
+
+### 上游版权声明（逐字引自各上游 LICENSE）
+
+**pypinyin（mozillazg/python-pinyin）** — MIT：
+
+> Copyright (c) 2016 mozillazg, 闲耘 <hotoo.cn@gmail.com>
+
+**phrase-pinyin-data（mozillazg/phrase-pinyin-data）** — MIT：
+
+> Copyright (c) 2017 mozillazg
+
+**pinyin4cj（Cangjie-TPC/pinyin4cj）** — MIT：
+
+> Copyright (c) 2017 sbiger
+
+## 三、本仓库的处理
+
+`data/large_phrase_raw_01..06.mbt` 并非 `phrases_dict.json` 的逐字拷贝，而是
+`scripts/gen_large_phrases.py` 的过滤转写产物：
+
+- 仅保留**全汉字**词组；
+- 词长 **2–9** 字，且**读音数 = 字数**；
+- 每字取**首个**候选读音；
+- 「一」「不」还原为原调（`yí/yì → yī`、`bú → bù`），变调交由 `tone` 包；
+- 按 key 排序后分 6 片，保证多次运行字节级一致。
+
+因此本仓库分发的是对上游词库**派生、过滤后的实质性部分**；依据 MIT 协议「在 Software
+所有副本或实质性部分中包含上游版权声明」，上述 mozillazg 版权声明已在本文件与
+[LICENSE](./LICENSE) 中补齐，并随 mooncakes 发布一并分发。
+
+## 四、更上游原始数据的许可说明
+
+phrase-pinyin-data 的原始数据合并自多个公共来源，其许可随上游分别适用（本仓库不单独
+分发这些原始文件，仅分发经 pypinyin / phrase-pinyin-data 合并、再经本项目过滤后的词组读音）：
+
+| 原始来源 | 用途 | 许可 |
+|---|---|---|
+| 汉典网 zdic.net | 汉语/成语词典拼音 | 以 zdic.net 使用条款为准 |
+| CC-CEDICT（cc-cedict.org） | 词组拼音 | CC-BY-4.0（署名） |
+| hotoo/pinyin | 初始 phrases-dict 数据 | 以上游仓库为准 |
+
+对本仓库而言，随包分发数据所须包含的上游版权声明为 **pypinyin** 与 **phrase-pinyin-data**
+（均 MIT、版权持有人 mozillazg），已在 `LICENSE` 与本文件中列明。
