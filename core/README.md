@@ -7,7 +7,7 @@
 ## 安装
 
 ```bash
-moon add walkzzz/pinyin@0.8.0
+moon add walkzzz/pinyin@0.8.1
 ```
 
 ```moonbit
@@ -25,6 +25,8 @@ import {
 | `strip_tone(pinyin)` | 去除声调符号 |
 | `get_tone_number(pinyin)` | 返回声调数字（轻声 0/5） |
 | `get_initial(pinyin)` / `get_final(pinyin)` | 声母 / 韵母，非法音节抛 `PinyinError` |
+| `initials_list` | pub let，23 个声母（zh/ch/sh + 20 个单字母） |
+| `PinyinFormat` | `WithToneMark` / `WithoutTone` / `WithToneNumber` / `FirstLetter` + `name()` |
 | `format_pinyin(pinyin, format)` | 按 `PinyinFormat` 输出（带调 / 数字调 / 无调 / 首字母） |
 | `PinyinTrie` | 音节前缀树，供分词与查找使用 |
 | `pinyin_separator` | 多读音分隔符（`,`） |

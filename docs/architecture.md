@@ -17,7 +17,8 @@ reverse segment  fuzzy    disambiguate
 
 lm（core+data+math）
   ↑
-input（core+segment+reverse+lm+math）
+input（core+segment+reverse+lm+math+data+fuzzy+shuangpin）
+shuangpin（零依赖，供 input 双拼转全拼）
 ```
 
 线性无环依赖，core 和 data 零依赖，各子包职责单一。lm 和 input 形成独立链条，不引入循环。参照 owl-mbt 项目的扁平多根包布局理念。
@@ -37,6 +38,7 @@ input（core+segment+reverse+lm+math）
 | `fuzzy_rule.mbt` | FuzzyRule 模糊匹配规则枚举 |
 | `tone_conversion.mbt` | 声调转换内部逻辑 |
 | `pinyin_trie.mbt` | PinyinTrie 数据结构 + ~420 拼音音节 + strip_tone/strip_tone_number |
+| `pinyin_initials_finals.mbt` | get_initial/get_final 声母韵母提取 + initials_list（23 声母） |
 
 ### PinyinError 跨包设计
 
@@ -44,7 +46,7 @@ input（core+segment+reverse+lm+math）
 
 ## data 包（零依赖）
 
-纯数据包，零依赖。包含 4 张字典：
+纯数据包，零依赖。包含 6 张字典 + 常用字序表：
 
 | 字典 | 类型 | 条目数 | 说明 |
 |------|------|--------|------|
@@ -148,13 +150,13 @@ N-gram 语言模型，从 data 包字典自动构建 unigram/bigram/trigram 频�
 |------|------|
 | `pinyin_shuangpin.mbt` | ShuangpinScheme 枚举 + 声母/韵母键位表 + 双向转换 |
 
-## examples 包（12 个子包全覆盖）
+## examples 包（12 功能包全覆盖）
 
-示例包，15 个示例文件共 37 个示例测试，覆盖 convert / reverse / segment / fuzzy / disambiguate / search / tone / normalize / lm / input / core 等能力。
+示例包，14 个示例文件共 37 个示例测试，覆盖 convert / reverse / segment / fuzzy / disambiguate / search / tone / normalize / lm / input / core 等能力；shuangpin 由 demo 覆盖。
 
 ## 多后端
 
 - `supported_targets = "+wasm+wasm-gc+js+native"`
-- 四后端各 324 测试全通过，共 1296 测试
+- 四后端各 328 测试全通过，共 1312 测试
 - 严格模式 `--warn-list +73 --deny-warn` 零警告零错误
 - 字典用 Map 字面量；常用字表用字符串常量，避免 wasm 全局初始化 local count 超限

@@ -20,7 +20,12 @@
 ///     ↑         ↑         ↑
 ///   search（搜索索引）
 ///   normalize（规范化+编辑距离）
-///   tone（?）
+///   tone（变调）
+///
+/// lm（N-gram 语言模型，依赖 core + data + math）
+///   ↑
+/// input（输入法引擎，依赖 segment + reverse + lm + data + fuzzy + shuangpin）
+/// shuangpin（双拼输入，零依赖）
 /// ```
 ///
 /// 用户应直接导入所需子包，例如：
@@ -29,4 +34,4 @@
 ///   "walkzzz/pinyin/convert",
 /// }
 /// ```
-pub let version : String = "0.8.0"
+pub let version : String = "0.8.1"

@@ -7,7 +7,7 @@
 ## 安装
 
 ```bash
-moon add walkzzz/pinyin@0.8.0
+moon add walkzzz/pinyin@0.8.1
 ```
 
 ```moonbit
@@ -24,13 +24,17 @@ import {
 |---|---|
 | `PinyinInputEngine::new()` | 创建引擎（beam 宽度 10） |
 | `PinyinInputEngine::with_beam_width(n)` | 指定 beam 宽度 |
+| `PinyinInputEngine::set_beam_width(n)` / `beam_width()` | 修改 / 读取 beam 宽度 |
 | `PinyinInputEngine::input(pinyin)` | 全拼 / 简拼候选 |
 | `PinyinInputEngine::input_initial(initials)` | 首字母串候选（不抛错） |
 | `PinyinInputEngine::input_shuangpin(scheme, pinyin)` | 双拼候选 |
 | `PinyinInputEngine::input_fuzzy(pinyin)` | 模糊输入候选 |
 | `PinyinInputEngine::input_all_segments(pinyin)` | 全切分候选 |
+| `PinyinInputEngine::input_from_segments(segments)` | 从预分词音节生成候选 |
 | `PinyinInputEngine::input_with_limit(pinyin, n)` | 截断候选数 |
 | `PinyinInputEngine::add_user_dict(dict)` | 注入用户词库 |
+| `PinyinInputEngine::learn(candidate)` | 用户选择学习（学习过的候选重排优先） |
+| `PinyinInputEngine::scoring_config()` / `set_scoring_config(cfg)` | 获取 / 设置评分配置 |
 | `InputScoringConfig` | 用户词 / 词组加分与候选上限 |
 | `InputCandidate` | `text` / `score` / `segments` |
 

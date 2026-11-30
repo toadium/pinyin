@@ -1,6 +1,15 @@
 # 路线图
 
-## 版本 0.8.0（当前）
+## 版本 0.8.1（当前）
+
+- ✅ 文档一致性更新：README、14 个包级 README、docs（architecture / api）与真实代码接口面对齐
+  - 双拼（shuangpin）能力补入特性列表 / 对比表 / 接口表 / 示例 / 字典表各处
+  - 修正 api.md 编辑距离签名（真实 `(String, String) -> Int32 raise PinyinError`）
+  - 补入 core 声母韵母、convert 简→繁与通用拼音、input 学习/评分配置等缺失接口
+  - 统一测试口径（328 / 后端，四后端共 1312）
+- ✅ 发布至 mooncakes（`walkzzz/pinyin@0.8.1`）
+
+## 版本 0.8.0
 
 - ✅ 新增 `shuangpin` 包：小鹤/自然码双拼 ↔ 全拼，接入输入法
 - ✅ 输入法：简拼、常用词表（151 词）+ pypinyin 大词库（47,110 词组）、用户选择学习重排

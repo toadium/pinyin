@@ -3,7 +3,7 @@
 </div>
 
 <p align="center">
-<img alt="" src="https://img.shields.io/badge/release-v0.8.0-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/release-v0.8.1-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/build-pass-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/tests-1312-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/packages-14-brightgreen" style="display: inline-block;" />
@@ -83,11 +83,16 @@ mooncakes.io 31909 个包中仅有 2 个拼音库，本项目是功能最完整�
 |------|:---:|:---:|
 | 汉字→拼音 | ✅ | ✅ |
 | 拼音→汉字反向查找 | ✅ | ❌ |
+| 繁简转换（2533 条映射，双向） | ✅ | ❌ |
+| 通用拼音（tongyong 格式） | ✅ | ❌ |
 | 拼音分词（Trie+DP） | ✅ | ❌ |
 | 多音字消歧（Viterbi+bigram） | ✅ | ❌ |
 | 声调变调规则 | ✅ | ❌ |
+| 拼音规范化 + 编辑距离 | ✅ | ❌ |
+| 拼音流式处理（PinyinStreamProcessor） | ✅ | ❌ |
 | N-gram 语言模型 | ✅ | ❌ |
 | 拼音输入法引擎（Beam Search） | ✅ | ❌ |
+| 双拼（小鹤/自然码） | ✅ | ❌ |
 
 ## 软件架构
 
@@ -152,10 +157,10 @@ pinyin/                             # 根包 — 文档入口（不导入任何�
 ├── lm/                             # N-gram 语言模型（依赖 core + data + math）
 │   ├── pinyin_lm.mbt               # PinyinLM + LMStats + Laplace 平滑 + Katz 回退 + Interpolation
 │   └── lm_test.mbt                 # 黑盒测试（15）
-├── input/                          # 拼音输入法引擎（依赖 core + segment + reverse + lm + math + data + fuzzy）
+├── input/                          # 拼音输入法引擎（依赖 core + segment + reverse + lm + math + data + fuzzy + shuangpin）
 │   ├── pinyin_input.mbt            # PinyinInputEngine + InputCandidate + Beam Search + 用户词库 + 模糊输入
 │   └── input_test.mbt              # 黑盒测试（30）
-├── examples/                       # 示例包（12 子包全覆盖，37 个示例测试）
+├── examples/                       # 示例包（14 个示例文件、37 个示例测试，12 功能包全覆盖；shuangpin 由 demo 覆盖）
 │   ├── chinese_helper_example.mbt  # 示例测试（2）
 │   ├── pinyin_helper_example.mbt   # 示例测试（5）
 │   ├── pinyin_array_example.mbt    # 示例测试（4）
@@ -181,7 +186,14 @@ pinyin/                             # 根包 — 文档入口（不导入任何�
 │   ├── api.md
 │   └── testing.md
 ├── scripts/
-│   └── gen_pinyin_dict.py          # 字典生成脚本
+│   ├── gen_pinyin_dict.py          # 拼音字典生成
+│   ├── gen_common_chars.py         # 常用字序生成
+│   ├── gen_large_phrases.py        # 大词库生成
+│   ├── check_docs.mjs              # 文档一致性门禁（76 项）
+│   ├── check_pages.mjs             # 展示页门禁（104 项）
+│   ├── check_polyphones.mjs        # 多音字覆盖门禁
+│   ├── check_coverage.mjs          # 覆盖率门禁（总 ≥92% / 每包 ≥85%）
+│   └── mutation_test.mjs           # 变异测试门禁（14 点 KILLED）
 ├── moon.mod                        # 模块元数据
 ├── moon.pkg                        # 根包依赖声明（不导入子包）
 ├── CHANGELOG.md
@@ -220,13 +232,14 @@ input（core+segment+reverse+lm+math+data+fuzzy）
 | `core` | `FuzzyRule` | `Prefix` / `Suffix` | 模糊匹配规则枚举 |
 | `core` | `PinyinError` | `InvalidInput(String)` | 统一错误类型（`pub(all) suberror`） |
 | `core` | `PinyinTrie` | `new` / `insert` / `contains` / `prefix_lengths` | Trie 数据结构 |
-| `core` | `PinyinInitialsFinals` | `get_initial` / `get_final` / `initials_list` | 声母/韵母提取 |
+| `core` | 顶层函数 | `get_initial` / `get_final` / `initials_list`（pub let） | 声母/韵母提取（自由函数，零声母返回空串） |
 | `convert` | `PinyinHelper` | `convert_to_pinyin_string` | 词句转拼音字符串 |
 | `convert` | `PinyinHelper` | `convert_to_pinyin_string_traditional` | 繁体词句转拼音 |
 | `convert` | `PinyinHelper` | `convert_to_pinyin_array` | 单字转拼音数组 |
 | `convert` | `PinyinHelper` | `get_short_pinyin` | 首字母格式拼音 |
 | `convert` | `PinyinHelper` | `has_multi_pinyin` | 多音字检测 |
 | `convert` | `PinyinHelper` | `to_tongyong_pinyin_string_array` | 通用拼音数组 |
+| `convert` | 顶层函数 | `convert_to_pinyin_arrays` | 单字转拼音数组（直接查 pinyin_table） |
 | `convert` | `PinyinHelper` | `add_pinyin_dict_resource` | 添加自定义拼音字典 |
 | `convert` | `PinyinHelper` | `add_mutil_pinyin_dict_resource` | 添加自定义词组字典 |
 | `convert` | `ChineseHelper` | `convert_to_simplified_chinese` | 繁体转简体 |
@@ -246,6 +259,7 @@ input（core+segment+reverse+lm+math+data+fuzzy）
 | `fuzzy` | `FuzzyPinyinHelper` | `fuzzy_expand` | 拼音模糊扩展 |
 | `fuzzy` | `FuzzyPinyinHelper` | `fuzzy_match` | 两个拼音是否模糊等价 |
 | `fuzzy` | `FuzzyPinyinHelper` | `fuzzy_reverse_lookup` | 模糊拼音→汉字反向查找 |
+| `fuzzy` | `FuzzyPinyinHelper` | `add_fuzzy_rules` | 追加自定义模糊规则（全局状态，立即生效） |
 | `disambiguate` | `PinyinDisambiguator` | `disambiguate` | 多音字上下文消歧 |
 | `search` | `PinyinSearchIndex` | `new` / `add_document` / `search_initial` / `search_pinyin` / `search_fuzzy` | 拼音搜索索引 |
 | `tone` | `ToneSandhiHelper` | `apply_tone_sandhi` | 声调变调规则 |
@@ -262,6 +276,7 @@ input（core+segment+reverse+lm+math+data+fuzzy）
 | `lm` | `PinyinLM` | `sentence_log_prob_interpolation` | 整句对数概率（Interpolation） |
 | `lm` | `PinyinLM` | `perplexity_interpolation` | 困惑度（Interpolation） |
 | `lm` | `PinyinLM` | `stats` | 语言模型统计信息 |
+| `lm` | 顶层常量 | `unigram_freq` / `bigram_freq` | n-gram 频率表（从 data 包字典自动构建） |
 | `lm` | `LMStats` | `vocab_size` / `unigram_total` / `bigram_total` / `trigram_total` / `unigram_types` / `bigram_types` / `trigram_types` | 统计信息结构体 |
 | `input` | `PinyinInputEngine` | `new` / `with_beam_width` / `set_beam_width` / `beam_width` | 输入法引擎创建与配置 |
 | `input` | `PinyinInputEngine` | `input` | 拼音串→汉字候选（最优切分） |
@@ -269,16 +284,24 @@ input（core+segment+reverse+lm+math+data+fuzzy）
 | `input` | `PinyinInputEngine` | `input_from_segments` | 从预分词音节生成候选 |
 | `input` | `PinyinInputEngine` | `input_with_limit` | 限制返回候选数量 |
 | `input` | `PinyinInputEngine` | `input_fuzzy` | 模糊拼音输入（自动扩展模糊音节） |
+| `input` | `PinyinInputEngine` | `input_initial` | 简拼输入（词组首字母串→词组候选，前缀匹配） |
+| `input` | `PinyinInputEngine` | `input_shuangpin` | 双拼输入（小鹤/自然码→转全拼→解码） |
 | `input` | `PinyinInputEngine` | `add_user_dict` | 添加用户自定义词库 |
-| `input` | `PinyinInputEngine` | `build_phrase_table` | 构建词组优先查找表 |
+| `input` | `PinyinInputEngine` | `learn` | 用户选择学习（学习过的候选重排优先） |
+| `input` | `PinyinInputEngine` | `scoring_config` / `set_scoring_config` | 获取/设置评分配置 |
 | `input` | `InputCandidate` | `text` / `score` / `segments` | 候选结果（文本+对数概率+音节切分） |
+| `input` | `InputScoringConfig` | `user_dict_bonus` / `phrase_bonus` / `candidate_limit` | 评分配置（用户词库加分/词组加分/候选上限） |
+| `shuangpin` | `ShuangpinScheme` | `Xiaohe` / `Ziranma` 变体 + `from_name` | 双拼方案（小鹤/自然码，按名称解析） |
+| `shuangpin` | `ShuangpinScheme` | `from_full` | 全拼音节→双拼音节（零声母原样返回） |
+| `shuangpin` | `ShuangpinScheme` | `to_full` | 双拼串→空格分隔全拼 |
+| `shuangpin` | `ShuangpinScheme` | `name` | 方案展示名 |
 
 ## 使用说明
 
 ### 安装
 
 ```bash
-moon add walkzzz/pinyin@0.8.0
+moon add walkzzz/pinyin@0.8.1
 ```
 
 ### 编译构建
@@ -310,7 +333,7 @@ node scripts/check_polyphones.mjs   # 多音字覆盖：3,050 字 / 6,669 读音
 moon run demo --target native
 ```
 
-演示覆盖汉字→拼音、上下文消歧、拼音分词、三声变调、规范化、输入法候选（`nihao` → `你好`）。
+演示覆盖 10 项：繁转简、汉字→拼音、上下文消歧、拼音分词、三声变调、规范化、输入法候选（`nihao` → `你好`）、小鹤双拼（`nihc` → `你好`）、简拼候选（`zg` → `中国`）、用户学习重排。
 
 ### 功能示例
 
@@ -510,13 +533,13 @@ processor.reset()
 #### 拼音编辑距离
 
 ```moonbit
-let dist = @normalize.PinyinEditDistance::distance(["zhong", "guo"], ["zhong", "ren"])
+let dist = @normalize.PinyinEditDistance::distance("zhongguo", "zongguo")
 println(dist)
-// 输出: 1
+// 输出: 1  // 音节级 Levenshtein（内部自动分词）
 
-let fuzzy_dist = @normalize.PinyinEditDistance::fuzzy_distance(["zhong"], ["zong"])
+let fuzzy_dist = @normalize.PinyinEditDistance::fuzzy_distance("zhongguo", "zongguo")
 println(fuzzy_dist)
-// 输出: 0  // zh↔z 模糊等价
+// 输出: 0  // 模糊等价音节（zh↔z）视为相同
 ```
 
 #### 拼音规范化
@@ -538,17 +561,16 @@ println(result3)
 #### 声母/韵母提取
 
 ```moonbit
-let initial = @core.PinyinInitialsFinals::get_initial("zhong")
+let initial = @core.get_initial("zhong")
 println(initial)
-// 输出: "zh"
+// 输出: zh
 
-let final = @core.PinyinInitialsFinals::get_final("zhong")
+let final = @core.get_final("zhong")
 println(final)
-// 输出: "ong"
+// 输出: ong
 
-let initials = @core.PinyinInitialsFinals::initials_list()
-println(initials.length())
-// 输出: 22  // 22 个声母
+println(@core.initials_list.length())
+// 输出: 23  // 23 个声母（zh/ch/sh + 20 个单字母）
 ```
 
 #### N-gram 语言模型
@@ -622,6 +644,26 @@ let result = engine.input("zhangsan")
 // 模糊拼音输入
 let fuzzy_candidates = engine.input_fuzzy("zongguo")
 // 自动扩展 zong→zhong/zong, guo→guo, 匹配 "中国" 等
+```
+
+#### 双拼（小鹤/自然码）
+
+```moonbit
+// 全拼音节 → 双拼音节
+let sp = @shuangpin.ShuangpinScheme::Xiaohe.from_full("hao")
+println(sp)
+// 输出: hc
+
+// 双拼串 → 全拼
+let full = @shuangpin.ShuangpinScheme::Xiaohe.to_full("nihc")
+println(full)
+// 输出: ni hao
+
+// 双拼输入候选（接入输入法引擎）
+let engine = @input.PinyinInputEngine::new()
+let candidates = engine.input_shuangpin(@shuangpin.ShuangpinScheme::Xiaohe, "nihc")
+println(candidates[0].text)
+// 输出: 你好
 ```
 
 ## 常见问题

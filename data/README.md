@@ -16,7 +16,7 @@
 | `pinyin_dict` | 20,903 | 单字拼音（多音字逗号分隔） |
 | `mutil_pinyin_dict` | 843 | 源库词组拼音 |
 | `tongyong_pinyin_dict` | 82 | 通用拼音 |
-| `common_phrases` | 147 | 项目校准常用词（消歧优先级最高） |
+| `common_phrases` | 151 | 项目校准常用词（消歧优先级最高） |
 | `large_phrase_raw_01..06` | 47,110 | pypinyin 大词库（6 个字符串分片） |
 
 ## 主要接口

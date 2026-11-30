@@ -7,7 +7,7 @@ N-gram 语言模型：Unigram / Bigram / Trigram，Laplace、Katz 回退与插�
 ## 安装
 
 ```bash
-moon add walkzzz/pinyin@0.8.0
+moon add walkzzz/pinyin@0.8.1
 ```
 
 ```moonbit

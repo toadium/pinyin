@@ -24,6 +24,7 @@ pinyin 是一个自研的 MoonBit 拼音引擎，提供汉字→拼音、拼音�
 - 支持声调变调规则（三声变调/一变调/不变调/七变调/八变调）
 - 支持 N-gram 语言模型（Unigram/Bigram/Trigram 频率表、Laplace 平滑、Katz 回退、困惑度）
 - 支持拼音输入法引擎（Beam Search + LM 评分、全切分候选、用户词库、模糊输入、可配置 beam 宽度）
+- 支持双拼输入（小鹤/自然码，双拼↔全拼双向转换，已接入输入法候选）
 - 支持声母/韵母提取（get_initial/get_final/initials_list）
 
 ## 软件架构
@@ -88,10 +89,10 @@ pinyin/                             # 根包 — 文档入口（不导入任何�
 ├── lm/                             # N-gram 语言模型（依赖 core + data + math）
 │   ├── pinyin_lm.mbt               # PinyinLM + LMStats + Laplace 平滑 + Katz 回退 + Interpolation
 │   └── lm_test.mbt                 # 黑盒测试（15）
-├── input/                          # 拼音输入法引擎（依赖 core + segment + reverse + lm + math + data + fuzzy）
+├── input/                          # 拼音输入法引擎（依赖 core + segment + reverse + lm + math + data + fuzzy + shuangpin）
 │   ├── pinyin_input.mbt            # PinyinInputEngine + InputCandidate + Beam Search + 用户词库 + 模糊输入
 │   └── input_test.mbt              # 黑盒测试（30）
-├── examples/                       # 示例包（12 子包全覆盖，37 个示例测试）
+├── examples/                       # 示例包（14 个示例文件、37 个示例测试，12 功能包全覆盖；shuangpin 由 demo 覆盖）
 │   ├── chinese_helper_example.mbt  # 示例测试（2）
 │   ├── pinyin_helper_example.mbt   # 示例测试（5）
 │   ├── pinyin_array_example.mbt    # 示例测试（4）
@@ -119,7 +120,14 @@ pinyin/                             # 根包 — 文档入口（不导入任何�
 │   ├── api.md
 │   └── testing.md
 ├── scripts/
-│   └── gen_pinyin_dict.py          # 字典生成脚本
+│   ├── gen_pinyin_dict.py          # 拼音字典生成
+│   ├── gen_common_chars.py         # 常用字序生成
+│   ├── gen_large_phrases.py        # 大词库生成
+│   ├── check_docs.mjs              # 文档一致性门禁（76 项）
+│   ├── check_pages.mjs             # 展示页门禁（104 项）
+│   ├── check_polyphones.mjs        # 多音字覆盖门禁
+│   ├── check_coverage.mjs          # 覆盖率门禁（总 ≥92% / 每包 ≥85%）
+│   └── mutation_test.mjs           # 变异测试门禁（14 点 KILLED）
 ├── moon.mod                        # 模块元数据
 ├── moon.pkg                        # 根包依赖声明（不导入子包）
 ├── CHANGELOG.md
@@ -139,8 +147,8 @@ pinyin/                             # 根包 — 文档入口（不导入任何�
 - `tone/` 声调变调规则，依赖 core
 - `normalize/` 规范化 + 编辑距离，依赖 core + segment + fuzzy
 - `lm/` N-gram 语言模型，依赖 core + data + math，含 PinyinLM / LMStats / Laplace 平滑 / Katz 回退
-- `input/` 拼音输入法引擎，依赖 core + segment + reverse + lm + math + data + fuzzy，含 PinyinInputEngine / InputCandidate / Beam Search / 用户词库 / 模糊输入
-- `examples/` 示例包，12 子包全覆盖，37 个示例测试
+- `input/` 拼音输入法引擎，依赖 core + segment + reverse + lm + math + data + fuzzy + shuangpin，含 PinyinInputEngine / InputCandidate / Beam Search / 用户词库 / 模糊输入
+- `examples/` 示例包，14 个示例文件共 37 个示例测试，12 功能包全覆盖（shuangpin 由 demo 覆盖）
 - `shuangpin/` 双拼输入（小鹤/自然码 ↔ 全拼，零依赖）
 - `playground/` 浏览器演示导出层，17 个 `#export_name`（js 后端）
 - `docs/` 开发文档（roadmap / architecture / api / testing）
@@ -345,10 +353,13 @@ test "readme_lm_interpolation" {
 | `pinyin_table` | 20903 | `Map[String, String]` | `PINYIN_TABLE` |
 | `mutil_pinyin_table` | 843 | `Map[String, String]` | `MUTIL_PINYIN_TABLE` |
 | `tongyong_pinyin_table` | 82 | `Map[String, String]` | `TONGYONG_PINYIN_TABLE` |
+| `common_phrases`（data 包） | 151 | `Map[String, String]` | 项目校准常用词（消歧优先级最高） |
+| `large_phrase_lookup`（data 包） | 47110 | 函数（6 个字符串分片，运行时解析） | pypinyin 大词库 |
+| `common_char_rank`（data 包） | 3755 | 函数（内部字符串常量） | 常用字序（GB2312 一级 + 高频字序） |
 
 ## 参考来源
 
-本项目核心转换 API（PinyinHelper / ChineseHelper）的字典数据与接口设计参考自 Cangjie 库 [pinyin4cj](https://gitcode.com/Cangjie-TPC/pinyin4cj)（MIT 许可证；Gitcode 仓库页 license 徽章为 MIT，GitHub 三个公开镜像仓库 license 经 API 核验均为 MIT），并在此基础上自研了反向查找、分词、模糊匹配、消歧、搜索索引、声调变调、编辑距离、规范化、声母韵母提取、N-gram 语言模型、拼音输入法引擎等十大核心引擎。字典字面量由 `scripts/gen_pinyin_dict.py` 生成：
+本项目核心转换 API（PinyinHelper / ChineseHelper）的字典数据与接口设计参考自 Cangjie 库 [pinyin4cj](https://gitcode.com/Cangjie-TPC/pinyin4cj)（MIT 许可证；Gitcode 仓库页 license 徽章为 MIT，GitHub 三个公开镜像仓库 license 经 API 核验均为 MIT），并在此基础上自研了双拼输入、反向查找、分词、模糊匹配、消歧、搜索索引、声调变调、编辑距离、规范化、声母韵母提取、N-gram 语言模型、拼音输入法引擎等核心引擎。字典字面量由 `scripts/gen_pinyin_dict.py` 生成：
 
 ```bash
 python scripts/gen_pinyin_dict.py

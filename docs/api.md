@@ -65,6 +65,16 @@ pub fn PinyinTrie::prefix_lengths(self : PinyinTrie, word : String) -> Array[Int
 
 Trie 数据结构，用于拼音分词和音节验证。
 
+### 声母 / 韵母
+
+```moonbit
+pub fn get_initial(pinyin : String) -> String raise PinyinError
+pub fn get_final(pinyin : String) -> String raise PinyinError
+pub let initials_list : Array[String]
+```
+
+顶层自由函数（非命名空间）：`get_initial` 返回声母（零声母返回空串，如 `"ai"` → `""`），`get_final` 返回韵母；空串抛 `PinyinError`。`initials_list` 为 23 个声母（zh/ch/sh + 20 个单字母，按长度降序）。
+
 ## data 包
 
 ### common_char_rank
@@ -155,6 +165,17 @@ pub fn PinyinHelper::add_mutil_pinyin_dict_resource(dict : Map[String, String]) 
 ```
 
 追加自定义词组拼音字典（原地合并）。
+
+#### convert_to_pinyin_arrays
+
+```moonbit
+pub fn convert_to_pinyin_arrays(
+  c : Char,
+  format : PinyinFormat~ = PinyinFormat::WithToneMark
+) -> Array[String]
+```
+
+顶层函数：单字转拼音数组（直查 `pinyin_table`）。非汉字返回 `[]`。
 
 ### ChineseHelper
 
@@ -466,18 +487,18 @@ pub fn PinyinNormalizer::normalize_to_without_tone(pinyin : String) -> String
 #### distance
 
 ```moonbit
-pub fn PinyinEditDistance::distance(s1 : Array[String], s2 : Array[String]) -> Int
+pub fn PinyinEditDistance::distance(s1 : String, s2 : String) -> Int32 raise PinyinError
 ```
 
-音节级 Levenshtein 编辑距离。
+音节级 Levenshtein 编辑距离：先将两个拼音串分词为音节，再计算音节数组间的距离。空串抛 `PinyinError`。
 
 #### fuzzy_distance
 
 ```moonbit
-pub fn PinyinEditDistance::fuzzy_distance(s1 : Array[String], s2 : Array[String]) -> Int
+pub fn PinyinEditDistance::fuzzy_distance(s1 : String, s2 : String) -> Int32 raise PinyinError
 ```
 
-模糊编辑距离（模糊等价音节距离为 0）。
+模糊编辑距离：先分词为音节，模糊等价的音节（如 `zhong`/`zong`）视为相同、距离为 0。空串抛 `PinyinError`。
 
 ## lm 包
 

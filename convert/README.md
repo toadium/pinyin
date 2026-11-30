@@ -7,7 +7,7 @@
 ## 安装
 
 ```bash
-moon add walkzzz/pinyin@0.8.0
+moon add walkzzz/pinyin@0.8.1
 ```
 
 ```moonbit
@@ -28,8 +28,14 @@ import {
 | `PinyinHelper::convert_to_pinyin_string_traditional(text, sep, format?)` | 先繁转简再转拼音 |
 | `PinyinHelper::add_pinyin_dict_resource(dict)` | 追加自定义单字读音 |
 | `PinyinHelper::add_mutil_pinyin_dict_resource(dict)` | 追加自定义词组读音 |
+| `PinyinHelper::to_tongyong_pinyin_string_array(char)` | 通用拼音数组（tongyong 格式，如 `chuan2`/`jhuan4`） |
+| `convert_to_pinyin_arrays(char, format)` | 顶层函数，单字→拼音数组（直查 `pinyin_table`） |
 | `ChineseHelper::convert_to_simplified_chinese(text)` | 繁 → 简 |
-| `PinyinStreamProcessor` | `feed` / `flush` / `reset` 增量输出 |
+| `ChineseHelper::convert_to_traditional_chinese(text)` | 简 → 繁 |
+| `ChineseHelper::is_chinese(char)` / `is_traditional_chinese(char)` | 汉字 / 繁体汉字判断 |
+| `ChineseHelper::contains_chinese(text)` | 是否包含汉字 |
+| `ChineseHelper::add_chinese_dict_resource(dict)` | 追加自定义繁简映射（码点 Map） |
+| `PinyinStreamProcessor` | `new` / `feed` / `flush` / `reset` 增量输出 |
 
 ## 示例
 

@@ -1,3 +1,11 @@
+#### V0.8.1
+- **文档一致性更新（无运行时行为变化）**
+  - README.md、14 个包级 README、docs/architecture.md、docs/api.md 与真实代码接口面对齐
+  - 双拼（shuangpin）能力补入特性列表 / 对比表 / 接口表 / 示例 / 字典表 / 拓扑图各处
+  - 修正 api.md `PinyinEditDistance::distance` / `fuzzy_distance` 签名（真实：`(String, String) -> Int32 raise PinyinError`）
+  - 补入 core `get_initial`/`get_final`/`initials_list`、convert `convert_to_traditional_chinese`/`to_tongyong_pinyin_string_array`/`convert_to_pinyin_arrays`、input `learn`/`set_beam_width`/`scoring_config` 等缺失接口
+  - 修正 data/README `common_phrases` 条目数（147 → 151），统一测试口径（328 / 后端，四后端共 1312）
+
 #### V0.8.0
 - **新增 `shuangpin` 包：双拼输入**
   - 小鹤双拼、自然码双拼 ↔ 全拼互转（Rime 键位映射）
