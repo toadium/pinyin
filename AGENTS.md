@@ -61,7 +61,7 @@ You can browse and install extra skills here:
 
 拼音引擎：汉字→拼音 + 拼音→汉字 + 繁简转换 + 多音字消歧 + 拼音分词 + 模糊匹配 + 搜索索引 + 变调规则 + 编辑距离 + 规范化 + 流式处理 + N-gram 语言模型 + 拼音输入法。
 
-- 模块名：`walkzzz/pinyin`，版本 0.8.1，MIT 许可证
+- 模块名：`walkzzz/pinyin`，版本 0.8.2，MIT 许可证
 - 仓库：https://github.com/toadium/pinyin.git
 - moon 工具链：0.1.20261117
 

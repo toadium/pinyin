@@ -7,11 +7,11 @@
 - 仓库：https://github.com/toadium/pinyin
 - 在线演示：https://toadium.github.io/pinyin/（浏览器内计算，无后端）
 - Gitlink：提交前填写（与 GitHub 同步）
-- 版本：v0.8.1；mooncakes 已发布 v0.8.1（2026-11-30 05:16 UTC，registry build_status: success）
+- 版本：v0.8.2；mooncakes 已发布 v0.8.2（2026-11-30，registry build_status: success）
 - 许可证：MIT；字典数据参考 pinyin4cj（MIT，Copyright (c) 2017 sbiger，三个公开镜像均经 GitHub API 核验为 MIT），
   大词库（47,110 条）来自 pypinyin（MIT，Copyright (c) 2016 mozillazg, 闲耘）← phrase-pinyin-data
   （MIT，Copyright (c) 2017 mozillazg）；完整来源链与上游版权声明见 `NOTICE`
-- 当前提交：`a0151cf`（2026-11-30，main，v0.8.1）
+- 当前提交：main 分支 HEAD（2026-11-30，v0.8.2，含 pypinyin 上游版权修复）
 
 **项目简介**
 

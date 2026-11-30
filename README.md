@@ -3,7 +3,7 @@
 </div>
 
 <p align="center">
-<img alt="" src="https://img.shields.io/badge/release-v0.8.1-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/release-v0.8.2-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/build-pass-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/tests-1312-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/packages-14-brightgreen" style="display: inline-block;" />
@@ -301,7 +301,7 @@ input（core+segment+reverse+lm+math+data+fuzzy）
 ### 安装
 
 ```bash
-moon add walkzzz/pinyin@0.8.1
+moon add walkzzz/pinyin@0.8.2
 ```
 
 ### 编译构建

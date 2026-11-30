@@ -7,7 +7,7 @@
 ## 安装
 
 ```bash
-moon add walkzzz/pinyin@0.8.1
+moon add walkzzz/pinyin@0.8.2
 ```
 
 ```moonbit

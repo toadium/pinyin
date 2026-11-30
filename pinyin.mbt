@@ -34,4 +34,4 @@
 ///   "walkzzz/pinyin/convert",
 /// }
 /// ```
-pub let version : String = "0.8.1"
+pub let version : String = "0.8.2"

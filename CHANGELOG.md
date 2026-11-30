@@ -1,3 +1,11 @@
+#### V0.8.2
+- **补齐 pypinyin 词库来源链上游版权声明（回应初审驳回）**
+  - `LICENSE` 增列 mozillazg（pypinyin / phrase-pinyin-data）上游版权声明
+  - 新增 `NOTICE`：完整来源链 + 逐字上游版权声明 + SHA256 + 处理口径
+  - `data/README` · `README` · `README.mbt.md` · 申报书同步 pypinyin 来源链与许可
+- 版本 / 日期 / 门禁数据校准（check_docs 81 项）
+- 无运行时行为变化（纯文档与许可补齐）
+
 #### V0.8.1
 - **文档一致性更新（无运行时行为变化）**
   - README.md、14 个包级 README、docs/architecture.md、docs/api.md 与真实代码接口面对齐
